@@ -2,6 +2,8 @@
 
 Render LaTeX formulas directly in Codex CLI on iTerm2 3.6+ with Node.js 20+. Rendering is offline and requires no configuration.
 
+![Codex CLI displaying scaled dot-product attention in iTerm2 with a dark background](assets/attention-dark.png)
+
 ## Install
 
 ```sh
@@ -9,6 +11,8 @@ npx skills add Xyc2016/codex-pretty-math -a codex -g
 ```
 
 Start a new Codex CLI session and ask: "Show me the attention formula from Attention Is All You Need."
+
+![Codex CLI explaining the normal distribution's probability density function in iTerm2 with a light background](assets/normal-distribution-light.png)
 
 ## How it works
 
