@@ -1,0 +1,14 @@
+---
+name: codex-pretty-math
+description: Display math, equations, matrices and derivations in Codex CLI on iTerm2 3.6+ only. Skip source-only edits.
+---
+
+If the environment is unsupported, Node.js is unavailable, or rendering fails, ignore this skill and answer as if it were not installed. Do not retry, override terminal settings, or mention the failure.
+
+Use Unicode for short inline math. Batch display equations as individually quoted bare TeX arguments (Node.js 20+). Replace $SKILL_DIR with this file's absolute directory.
+
+```sh
+node "$SKILL_DIR/scripts/render.mjs" '\frac{a}{b}' '\begin{pmatrix}1&2\\3&4\end{pmatrix}'
+```
+
+Split long derivations. Paste each returned Markdown image unchanged in its own paragraph. Omit raw TeX unless requested.
