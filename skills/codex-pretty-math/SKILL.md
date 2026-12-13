@@ -11,4 +11,6 @@ Use Unicode for short inline math. Batch display equations as individually quote
 node "$SKILL_DIR/scripts/render.mjs" '\frac{a}{b}' '\begin{pmatrix}1&2\\3&4\end{pmatrix}'
 ```
 
-Split long derivations. Paste each returned Markdown image unchanged in its own paragraph. Omit raw TeX unless requested.
+Keep each `aligned` block to 2-4 lines. Split longer derivations at logical steps, passing each block as a separate argument so it renders as its own image.
+
+Paste each returned Markdown image unchanged in its own paragraph. Omit raw TeX unless requested.
