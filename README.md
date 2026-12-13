@@ -10,7 +10,11 @@ Render LaTeX formulas directly in Codex CLI on iTerm2 3.6+ with Node.js 20+. Ren
 npx skills add Xyc2016/codex-pretty-math -a codex -g
 ```
 
-Start a new Codex CLI session and ask: "Show me the attention formula from Attention Is All You Need."
+Start a new Codex CLI session and try the prompt from the first screenshot: "Show me the attention formula from *Attention Is All You Need*."
+
+## Light and dark backgrounds
+
+Codex Pretty Math automatically chooses a formula color based on the background reported by iTerm2. Here's the normal distribution on a white background:
 
 ![Codex CLI explaining the normal distribution's probability density function in iTerm2 with a light background](assets/normal-distribution-light.png)
 
@@ -22,7 +26,7 @@ Before loading dependencies, the renderer checks TERM_PROGRAM and TERM_PROGRAM_V
 node skills/codex-pretty-math/scripts/render.mjs '\int_0^1 x^2\,dx=\frac13'
 ```
 
-It prints Markdown, not terminal escape sequences. Codex displays the local PNG. Images are stored in `~/.local/share/codex-pretty-math/YYYY-MM-DD/` by local date. Identical renders reuse the same file within a day. Removing an old directory breaks links for that day only. COLORFGBG selects near-white (15;0), black (0;15), or berry pink (other). A theme change may require a new terminal session.
+The renderer prints a Markdown link to a local PNG, which Codex displays inline. It reads iTerm2's `COLORFGBG` setting to choose near-white (`15;0`), black (`0;15`), or berry pink (any other value or no value). After switching themes, you may need to start a new terminal session.
 
 ## Development
 
@@ -35,3 +39,11 @@ npm ci --ignore-scripts
 npm run verify
 npm test
 ```
+
+## Keeping formulas in chat history
+
+> [!NOTE]
+> Each PNG keeps the formula color chosen when it was rendered. If you open the conversation in the ChatGPT app, switch terminals, or change your background color, existing formulas won't adapt and may be hard to read. Ask Codex to render them again in iTerm2 with your current theme.
+
+> [!IMPORTANT]
+> Keep `~/.local/share/codex-pretty-math/` if you want formulas to remain visible in past Codex conversations. Messages link to local PNG files. Deleting a dated folder (`YYYY-MM-DD`) breaks every link to the images in that folder.
