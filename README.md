@@ -47,3 +47,13 @@ npm test
 
 > [!IMPORTANT]
 > Keep `~/.local/share/codex-pretty-math/` if you want formulas to remain visible in past Codex conversations. Messages link to local PNG files. Deleting a dated folder (`YYYY-MM-DD`) breaks every link to the images in that folder.
+
+## Switching terminal themes
+
+Codex CLI reuses a background `codex app-server` daemon that inherits `COLORFGBG` from the terminal where it was first started. If you switch iTerm2 between light and dark themes, restart the daemon from a terminal using the new theme before starting a new Codex session:
+
+```sh
+codex app-server daemon restart
+```
+
+Because previously rendered formulas keep their original color and switching themes requires restarting the daemon, it is best not to change your terminal background color frequently.
