@@ -52,7 +52,7 @@ test('standalone bundle: colors, layout, cache, errors', t => {
     assert.equal(lines.length, 2);
     for (const line of lines) {
       const path = line.match(/^!\[formula\]\((.*)\)$/)[1];
-      assert.match(path.slice(home.length), /^\/\.local\/share\/codex-pretty-math\/\d{4}-\d{2}-\d{2}\/[a-f0-9]{64}\.png$/);
+      assert.match(path.slice(home.length), /^\/\.local\/share\/codex-pretty-math\/\d{4}-\d{2}-\d{2}\/[a-f0-9]{16}\.png$/);
       const {width,height,data} = PNG.sync.read(readFileSync(path));
       assert.ok(width <= 768 && height <= 384 && (width <= 480 || width >= height*2));
       assert.equal(data[3],0);

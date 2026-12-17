@@ -87,7 +87,7 @@ try {
   hash.update(color);
   let ready;
   for (const tex of formulas) {
-    const key = hash.copy().update(tex).digest('hex');
+    const key = hash.copy().update(tex).digest('hex').slice(0, 16);
     const path = join(dir, key + '.png');
     if (!existsSync(path)) {
       ready ??= initialize(wasm);

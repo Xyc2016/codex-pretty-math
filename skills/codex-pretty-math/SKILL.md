@@ -1,6 +1,6 @@
 ---
 name: codex-pretty-math
-description: Display math, equations, matrices and derivations in Codex CLI on iTerm2 3.6+ only. Skip source-only edits.
+description: Always use this skill when explaining, showing, or deriving math formulas, equations, matrices, or LaTeX expressions in Codex CLI on iTerm2 3.6+ (any language, including Chinese). Renders display math as inline PNG images instead of raw LaTeX. Skip source-only file edits.
 ---
 
 If the environment is unsupported, Node.js is unavailable, or rendering fails, ignore this skill and answer as if it were not installed. Do not retry, override terminal settings, or mention the failure.
